@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Content marked PLACEHOLDER still needs Nathan's real text. -->
 <div class="window">
   <header class="titlebar">
     <span class="mark" aria-hidden="true">N</span>
@@ -37,11 +36,13 @@
 
           <h2>Featured project</h2>
           <div class="inset feature">
-            <div class="thumb" aria-hidden="true">&Sigma;</div>
+            <svg class="thumb" viewBox="0 0 110 84" aria-hidden="true">
+              <path d="M25 22h20v20H25zM45 22h20v20H45zM65 22h20v20H65zM45 42h20v20H45z"/>
+            </svg>
             <div>
-              <h3>Project Euler solutions</h3>
-              <p>My solutions to the problems on projecteuler.net.</p>
-              <a class="button" href="https://github.com/Nathan-Seegers/ns-project-euler">View on GitHub</a>
+              <h3>Raspberry Pi Pico 2 Tetris clone</h3>
+              <p>A playable Tetris clone in MicroPython, drawn on a small OLED display and controlled with pushbuttons.</p>
+              <a class="button" href="#projects">See all projects</a>
             </div>
           </div>
         </div>
@@ -55,7 +56,8 @@
           <h2>Find me</h2>
           <ul class="inset links">
             <li><a href="https://github.com/Nathan-Seegers">GitHub</a></li>
-            <li class="placeholder">Email, LinkedIn or other links you want public.</li>
+            <li><a href="https://www.linkedin.com/in/nathan-seegers-544a04335/">LinkedIn</a></li>
+            <li><a href="mailto:nathanseegers@my.unt.edu">nathanseegers@my.unt.edu</a></li>
           </ul>
         </aside>
       </div>
@@ -67,6 +69,27 @@
         <!-- To add a project, copy one <li class="project"> block. -->
         <li class="project">
           <div>
+            <h3>4-to-1 active summing audio mixer</h3>
+            <p class="tech">NE5532, ICL7660, LM386, analog circuit design</p>
+            <p>A four-input analog audio mixer, built with a team. It combines separate audio signals into one output and drives several headphones, with its own dual-rail power supply.</p>
+          </div>
+        </li>
+        <li class="project">
+          <div>
+            <h3>Raspberry Pi Pico 2 Tetris clone</h3>
+            <p class="tech">MicroPython, Raspberry Pi, GPIO, SSD1306, I2C</p>
+            <p>A playable Tetris clone with next-piece previews and scoring on an OLED display. Debounced pushbuttons rotate, move and drop the pieces.</p>
+          </div>
+        </li>
+        <li class="project">
+          <div>
+            <h3>HD-15 RGBHV-to-RGBs sync converter</h3>
+            <p class="tech">2N3904, analog circuit design, soldering</p>
+            <p>A circuit that combines separate horizontal and vertical sync signals into composite sync, tested with a JVC TM-H1700G video monitor.</p>
+          </div>
+        </li>
+        <li class="project">
+          <div>
             <h3>Project Euler solutions</h3>
             <p>My solutions to the problems on projecteuler.net.</p>
           </div>
@@ -76,17 +99,66 @@
     </section>
 
     <section class="panel" id="resume" aria-labelledby="resume-title">
-      <h2 id="resume-title">Resume</h2>
+      <div class="row heading">
+        <h2 id="resume-title">Resume</h2>
+        <a class="button" href="Nathan-Seegers-Resume.pdf" download>Download PDF</a>
+      </div>
+      <!-- Nathan-Seegers-Resume.pdf is this tab printed to PDF. Print it again after changing the text. -->
       <div class="inset resume">
-        <h3>Objective</h3>
-        <p>Seeking a Summer 2027 internship in electrical engineering.</p>
+        <p class="print-name">Nathan Seegers</p>
+        <p class="contact">US Citizen | <a href="mailto:nathanseegers@my.unt.edu">nathanseegers@my.unt.edu</a> | <a href="https://www.linkedin.com/in/nathan-seegers-544a04335/">linkedin.com/in/nathan-seegers</a> | <a href="https://github.com/Nathan-Seegers">github.com/Nathan-Seegers</a></p>
+
         <h3>Education</h3>
-        <p>Electrical Engineering student, University of North Texas (UNT)</p>
-        <p class="placeholder">Degree, expected graduation date and relevant coursework.</p>
+        <div class="row"><h4>University of North Texas | GPA: 3.90</h4><span>Denton, TX</span></div>
+        <p>B.S. in Electrical Engineering, Minors in Computer Science, Mathematics, and Philosophy | Expected May 2029</p>
+        <ul class="bullets">
+          <li><b>Coursework:</b> Circuit Analysis, Signals &amp; Systems, Digital Logic Design, Electronics, Data Structures &amp; Algorithms, Computer Programming, Analog &amp; Digital Circuit Design</li>
+        </ul>
+
+        <h3>Projects</h3>
+        <h4>4-to-1 Active Summing Audio Mixer</h4>
+        <p class="tech">NE5532, ICL7660, LM386, Analog Circuit Design</p>
+        <ul class="bullets">
+          <li>Collaborated with a team to construct a four-input analog audio mixer using NE5532 operational amplifiers, combining multiple independent audio signals into a single output.</li>
+          <li>Generated a dual-rail power supply using an ICL7660 charge pump and drove the multi-device headphone output stage with an LM386 power amplifier, verifying clean signal summing and minimal clipping via oscilloscope.</li>
+        </ul>
+        <h4>Raspberry Pi Pico 2 Tetris Clone</h4>
+        <p class="tech">MicroPython, Raspberry Pi, GPIO, SSD1306, I2C</p>
+        <ul class="bullets">
+          <li>Built a playable Tetris clone in MicroPython on a Raspberry Pi Pico 2, rendering real-time tetrominoes, next-piece previews, and score updates on an SSD1306 OLED display over I2C.</li>
+          <li>Implemented GPIO input handling with software debouncing for tactile pushbuttons to control piece rotation, lateral movement, and soft/hard drops without missed or double-registered inputs.</li>
+          <li>Engineered core game-loop mechanics including collision detection, line-clearing logic, level-based drop-speed scaling, and frame-rate timing.</li>
+        </ul>
+        <h4>HD-15 RGBHV-to-RGBs Sync Converter</h4>
+        <p class="tech">2N3904, Analog Circuit Design, Soldering</p>
+        <ul class="bullets">
+          <li>Designed and constructed an HD-15 sync converter using a 2N3904 transistor and resistor network to combine separate horizontal and vertical synchronization signals into composite sync.</li>
+          <li>Assembled and tested the circuit for use with a JVC TM-H1700G video monitor.</li>
+        </ul>
+
+        <h3>Technical skills</h3>
+        <p><b>Hardware &amp; Equipment:</b> Oscilloscope, Digital Multimeter, Logic Analyzer, Function Generator, Soldering</p>
+        <p><b>Design, Simulation, &amp; Software:</b> MATLAB, Fusion 360, LTspice, KiCad, Git, Linux/Unix, Visual Studio</p>
+        <p><b>Embedded &amp; Microcontrollers:</b> Arduino (UNO R3), Raspberry Pi Pico 2, ESP32</p>
+        <p><b>Programming:</b> C++, C, C#, Python, MicroPython, Verilog, Java, SQL</p>
+
+        <h3>Leadership &amp; organizations</h3>
+        <div class="row"><h4>Eagle Scout</h4><span>Achieved July 2022</span></div>
+        <div class="row"><h4>IEEE UNT Student Branch Member</h4><span>August 2026 – Present</span></div>
+        <div class="row"><p>University of North Texas</p><span>Denton, TX</span></div>
+        <ul class="bullets">
+          <li>Coordinated &amp; volunteered at IEEE MetroCon 2026.</li>
+          <li>Organized professional development events, networking opportunities, and workshops focused on engineering and leadership within the IEEE community.</li>
+        </ul>
+
         <h3>Experience</h3>
-        <p class="placeholder">Job title, employer, dates, and what you did there.</p>
-        <h3>Skills</h3>
-        <p class="placeholder">Languages, tools and other skills.</p>
+        <div class="row"><h4>Shift Manager</h4><span>August 2022 – Present</span></div>
+        <div class="row"><p>Beth Marie’s Old Fashioned Ice Cream</p><span>Denton, TX</span></div>
+        <ul class="bullets">
+          <li>Provide customer service and resolve conflicts with patience and professionalism in a fast-paced environment.</li>
+          <li>Supervise up to 8 employees per shift, delegate tasks, and maintain efficient operations; trained 20 of 22 current employees as well as 2 previous managers.</li>
+          <li>Entrusted with closing operations, ensuring store funds are handled responsibly, and all closing duties are completed accurately.</li>
+        </ul>
       </div>
     </section>
   </main>

@@ -100,9 +100,9 @@ body:has(#resume:target) #home { display: none; }
 .thumb {
   flex: 0 0 110px;
   height: 84px;
-  font: 48px/82px Georgia, serif;
-  text-align: center;
-  color: var(--gold);
+  fill: var(--gold);
+  stroke: var(--desk);
+  stroke-width: 2;
   background: linear-gradient(#5f6e54, #333a2c);
   border: 1px solid var(--dark);
 }
@@ -128,12 +128,18 @@ body:has(#resume:target) #home { display: none; }
 }
 .project + .project { border-top: 1px solid var(--frame); }
 
-.resume h3 { margin-bottom: 4px; }
-.resume p + h3 { margin-top: 18px; }
+.tech { font-style: italic; color: #b9c2af; }
 
-/* Delete the placeholder class from an element once it holds real text. */
-.placeholder { padding: 6px 8px; border: 1px dashed var(--gold); }
-.placeholder::before { content: "PLACEHOLDER "; color: var(--gold); font-weight: bold; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.heading { align-items: center; margin-bottom: 8px; }
+.panel .heading h2 { margin: 0; }
+
+.resume h3 { margin: 18px 0 6px; border-bottom: 1px solid var(--light); color: var(--gold); }
+.resume h4 { margin: 0; font-size: inherit; color: var(--bright); }
+.resume p + p { margin-top: 2px; }
+.resume .bullets + h4 { margin-top: 10px; }
+.bullets { margin: 4px 0 0; padding-left: 20px; list-style: square; }
+.print-name { display: none; }
 
 .statusbar { display: flex; justify-content: space-between; padding: 8px 0; }
 
@@ -148,4 +154,19 @@ body:has(#resume:target) #home { display: none; }
   .feature, .project { flex-direction: column; align-items: flex-start; }
   .thumb { flex-basis: auto; width: 110px; }
   .button { padding: 9px 14px; }
+}
+
+/* Printing the Resume tab gives the one-page PDF. */
+@page { size: letter; margin: 0.4in 0.5in; }
+@media print {
+  :root { --gold: #000; --bright: #000; --text: #000; --light: #000; }
+  body { padding: 0; background: none; font: 10.5pt/1.18 "Times New Roman", "Liberation Serif", serif; }
+  .titlebar, .tabs, .statusbar, .heading, .button { display: none; }
+  .window, main, .inset { max-width: none; min-height: 0; padding: 0; border: 0; background: none; }
+  .tech { color: #000; }
+  .print-name { display: block; font-size: 22pt; font-weight: bold; text-align: center; }
+  .contact { text-align: center; }
+  .panel.panel h3 { margin: 7pt 0 3pt; font-size: 11pt; font-weight: normal; text-transform: uppercase; }
+  .resume .bullets + h4 { margin-top: 3pt; }
+  .bullets { margin-top: 1pt; list-style: disc; }
 }
