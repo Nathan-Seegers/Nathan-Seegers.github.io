@@ -1,3 +1,6 @@
-theme: jekyll-theme-minimal
-title: Octocat's homepage
-description: Bookmark this to keep an eye on my project updates!
+# index.html is a complete page with its own stylesheet, so no Jekyll theme is set.
+title: Nathan Seegers
+description: Electrical Engineering student at the University of North Texas, seeking a Summer 2027 internship
+exclude:
+  - README.md
+  - docs

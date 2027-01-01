@@ -1,0 +1,172 @@
+:root {
+  --desk: #282e22;
+  --frame: #4c5844;
+  --inset: #3e4637;
+  --light: #889180;
+  --dark: #20251b;
+  --text: #d8ded3;
+  --bright: #fff;
+  --gold: #d2c45c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--desk);
+  color: var(--text);
+  font: 12px/1.5 Tahoma, Verdana, "DejaVu Sans", sans-serif;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: var(--gold); }
+a:hover { color: var(--bright); }
+a:focus-visible { outline: 1px dotted var(--bright); outline-offset: 2px; }
+
+/* Bevels: light on the top left is raised, dark on the top left is sunken. */
+.window, .button, .tabs a {
+  background: var(--frame);
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+}
+.inset {
+  background: var(--inset);
+  border: 1px solid;
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  padding: 12px;
+}
+
+.window { max-width: 860px; margin: 0 auto; padding: 0 10px; }
+
+.titlebar { display: flex; align-items: center; gap: 8px; padding: 9px 0 12px; }
+.titlebar h1 { font-size: 13px; color: var(--bright); }
+.mark {
+  width: 18px;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+  background: var(--gold);
+  color: var(--desk);
+}
+
+/* Tabs */
+.tabs { display: flex; gap: 2px; padding-left: 6px; }
+.tabs a {
+  min-width: 96px;
+  padding: 5px 12px;
+  border-bottom: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.tabs a:hover { color: var(--bright); }
+
+body:not(:has(.panel:target)) .tab-home,
+body:has(#home:target) .tab-home,
+body:has(#projects:target) .tab-projects,
+body:has(#resume:target) .tab-resume {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  padding-bottom: 6px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+main {
+  min-height: 400px;
+  padding: 16px;
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+}
+
+/* Home is the default panel, and gives way when another one is targeted. */
+.panel { display: none; scroll-margin-top: 200px; }
+#home, .panel:target { display: block; }
+body:has(#projects:target) #home,
+body:has(#resume:target) #home { display: none; }
+
+.panel h2 { margin-bottom: 6px; font-size: 13px; color: var(--gold); }
+.panel h3 { font-size: 13px; color: var(--bright); }
+.inset + h2 { margin-top: 18px; }
+.inset p + p { margin-top: 8px; }
+
+.columns { display: grid; grid-template-columns: 1fr 210px; gap: 16px; }
+.lead { font-size: 16px; color: var(--bright); }
+.links li + li { margin-top: 6px; }
+
+.feature { display: flex; gap: 14px; }
+.thumb {
+  flex: 0 0 110px;
+  height: 84px;
+  fill: var(--gold);
+  stroke: var(--desk);
+  stroke-width: 2;
+  background: linear-gradient(#5f6e54, #333a2c);
+  border: 1px solid var(--dark);
+}
+
+.button {
+  display: inline-block;
+  padding: 4px 12px;
+  color: var(--bright);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.button:hover { color: var(--gold); }
+.button:active { border-color: var(--dark) var(--light) var(--light) var(--dark); }
+.inset p + .button { margin-top: 10px; }
+
+.project-list { padding: 0; }
+.project {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+}
+.project + .project { border-top: 1px solid var(--frame); }
+
+.tech { font-style: italic; color: #b9c2af; }
+
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.heading { align-items: center; margin-bottom: 8px; }
+.panel .heading h2 { margin: 0; }
+
+.resume h3 { margin: 18px 0 6px; border-bottom: 1px solid var(--light); color: var(--gold); }
+.resume h4 { margin: 0; font-size: inherit; color: var(--bright); }
+.resume p + p { margin-top: 2px; }
+.resume .bullets + h4 { margin-top: 10px; }
+.bullets { margin: 4px 0 0; padding-left: 20px; list-style: square; }
+.print-name { display: none; }
+
+.statusbar { display: flex; justify-content: space-between; padding: 8px 0; }
+
+@media (max-width: 640px) {
+  body { padding: 8px; font-size: 14px; }
+  .titlebar h1, .panel h2, .panel h3 { font-size: 15px; }
+  .window { padding: 0 6px; }
+  .tabs { padding-left: 0; }
+  .tabs a { flex: 1; min-width: 0; padding: 10px 4px; text-align: center; }
+  main { padding: 12px 10px; }
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .feature, .project { flex-direction: column; align-items: flex-start; }
+  .thumb { flex-basis: auto; width: 110px; }
+  .button { padding: 9px 14px; }
+}
+
+/* Printing the Resume tab gives the one-page PDF. */
+@page { size: letter; margin: 0.4in 0.5in; }
+@media print {
+  :root { --gold: #000; --bright: #000; --text: #000; --light: #000; }
+  body { padding: 0; background: none; font: 10.5pt/1.18 "Times New Roman", "Liberation Serif", serif; }
+  .titlebar, .tabs, .statusbar, .heading, .button { display: none; }
+  .window, main, .inset { max-width: none; min-height: 0; padding: 0; border: 0; background: none; }
+  .tech { color: #000; }
+  .print-name { display: block; font-size: 22pt; font-weight: bold; text-align: center; }
+  .contact { text-align: center; }
+  .panel.panel h3 { margin: 7pt 0 3pt; font-size: 11pt; font-weight: normal; text-transform: uppercase; }
+  .resume .bullets + h4 { margin-top: 3pt; }
+  .bullets { margin-top: 1pt; list-style: disc; }
+}
