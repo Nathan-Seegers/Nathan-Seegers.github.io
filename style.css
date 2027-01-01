@@ -116,7 +116,7 @@ body:has(#resume:target) #home { display: none; }
 }
 .button:hover { color: var(--gold); }
 .button:active { border-color: var(--dark) var(--light) var(--light) var(--dark); }
-.feature .button { margin-top: 10px; }
+.inset p + .button { margin-top: 10px; }
 
 .project-list { padding: 0; }
 .project {
